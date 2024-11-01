@@ -103,15 +103,121 @@ Url de l'iso : [https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian
 
 ### Création des VM
 
-Maintenant l'hyperviseur préparer, nous allons pouvoir créer nos 3 VM. Pour ce faire chaque VM va avoir X giga espace disque, 4 coeurs de CPU, un ID unique (100, 101 et 102) et des connexion réseau unique : 
+Maintenant l'hyperviseur préparer, nous allons pouvoir créer nos 3 VM. Pour ce faire chaque VM va avoir 2 giga espace disque, 4 coeurs de CPU, un ID unique (100, 101 et 102) et des connexion réseau unique : 
 - **VM1 :** est connecter à vmbr1
 - **VM2 :** est connecter à vmbr2
-- **VM3 :** est connecter à vmbr1 & vmbr2
+- **VM3 :** est connecter à vmbr1 & vmbr2 & vmbr0(internet)
 
 Vous devriez normalement avoir ceci dans l'hyperviseur : 
 
 ![image](https://github.com/user-attachments/assets/57e7302c-36b3-4ab6-ad39-3e474aee637b)
 
+## Instalation de debian sur les VM
+
+Nous allons maintenant pouvoir installer chacune des VM avec l'OS debian 12. Les méthode d'initialisation sont identique sauf pour VM-3 qui doit se connecter à internet et servir de routeur. Nous allons donc l'expliquer qu'une seul fois, à vous de le reproduire sur VM-1 et VM-2. Mais attention, nous conseillons de d'activer le routage et NAT sur VM-3 avant de commencer à configurer VM-1 et VM-2. Vu qu'il ne seront connecter à internet seulement une fois le VM-3 bien configurer.
+
+1. **Démarer la machine virtuelle et choisir "Gaphical install"**
+![image](https://github.com/user-attachments/assets/a296d944-31fc-479a-856b-789ff55fbffc)
+
+2. **Choix de la langue/clavier : ** Nous avons pris la langue française>Belgique>Belge (Belge pour le clavier => azerty)
+
+![image](https://github.com/user-attachments/assets/70afaccd-9e1a-4275-9d29-90d9a97a1fea)
+![image](https://github.com/user-attachments/assets/7308cef3-ae43-4c0c-8990-e1294870d080)
+![image](https://github.com/user-attachments/assets/2d1e5672-bee1-43c4-9a8d-d2eb2e886e5b)
+
+3. **Configuration du réseau** : Le réseau n'étant pas encore paramètre, n'ayant donc aucun accès au DHCP. Nous décidons de configurer le réseau nous même.
+
+![image](https://github.com/user-attachments/assets/97fb821e-7221-40ea-9b5f-151e1cceb30a)
+
+Ensuite vu que notre VM est connecter à plusieurs interface réseau, nous devons choisir la quel configurer lors de notre installation. Nous allons ici choisir ens18 qui est la seul connecter à internet.
+
+![image](https://github.com/user-attachments/assets/8955103c-fece-4ffc-91af-fb08b80795f6)
+
+**Ensuite il nous est demander d'inscrire IP :** 
+- VM-3 : 172.16.0.1_GID_ => 172.16.0.144/24
+- VM-1 : 192.168.1.10/24
+- VM-2 : 192.168.2.10/24
+
+![image](https://github.com/user-attachments/assets/e36dd98b-fc98-4727-9352-04d462612adf)
+
+**La passerelle par défaut est :**
+- VM-3 : 172.16.0.1/24 (=>vmbr0/bridge0/internet)
+- VM-1 : 192.168.1.1/24
+- VM-2 : 192.168.2.1/24
+
+![image](https://github.com/user-attachments/assets/7ba4ffe4-94ba-4cfe-a958-c35c9848bb36)
+
+**DNS :** nous n'avons aucun DNS dans notre réseau donc nous allons indiquer celui de google => 8.8.8.8
+
+![image](https://github.com/user-attachments/assets/9459719f-5c5c-47e9-9657-c937f408329f)
+
+**Nommer la machine :**
+- VM-3 : "VM-3"
+- VM-1 : "VM-3"
+- VM-2 : "VM-3"
+
+![image](https://github.com/user-attachments/assets/cf30ca06-0078-42e0-b677-4cdb34828732)
+
+**domaine de la machine :** Nous avons ici indiquer "formation.lab" qui est un domaine souvent utilisé à l'ephec dans les labo.
+
+![image](https://github.com/user-attachments/assets/c83b11eb-dbe0-4dd2-865f-796698d2790f)
+
+4. **Configuration du super utilisateur/utilisateurs : 
+Il nous faut maintenant configurer le root et son mdp : VM-3 (pour la VM-3)
+
+![image](https://github.com/user-attachments/assets/ae3bed8a-afb3-4992-9af4-389c5b873a73)
+
+Un autre compte utilisateur va être créer affin de ne pas utiliser le compte root par défaut et d'uniquement autoriser les permission root avec la commande 'sudo'. Cet utilisateur sera à chaque fois "VM-3-utilisateur" et le mdp : "VM-3-utilisateur"
+
+![image](https://github.com/user-attachments/assets/d99565ba-ba1e-4c6a-a114-959cc5b0e6f3)
+![image](https://github.com/user-attachments/assets/b4f5d790-cc48-477f-9e98-d810e7e3f66c)
+
+5. **Partitionnement du disque :**
+Nous choisirions d'utiliser _"assisté - utilise un disque entier"_ pour qu'il prenne tout l'espace disque qui leur est attribuer. Pour ensuite sélectionner la seul partition disponible. Et l'on met tout dans la même partition. Pour finir par terminer le partitionnement et appliquer els changements. (attention à bien partition tout les disque => dire oui à la dernière image)
+
+![image](https://github.com/user-attachments/assets/77c7ddae-a9f8-47f0-ab21-a61e73ec9e30)
+![image](https://github.com/user-attachments/assets/c9962f86-1d8e-43dc-99e7-6645009d10a4)
+![image](https://github.com/user-attachments/assets/92efb63c-a2b4-48ca-bf2a-66d3e5b80cac)
+![image](https://github.com/user-attachments/assets/e6a3a53f-4b2d-4600-949e-b1d1115c2c60)
+![image](https://github.com/user-attachments/assets/b03cc07e-a186-41ea-ada4-757a3e7d5555)
+
+6. **Gestion de paquets :**
+Non, nous ne voulons pas de support d'installation inutile pour notre càs (ça prend de la place pour rien sur le disque)
+![image](https://github.com/user-attachments/assets/730c9aee-8cf8-4779-9319-81496b373b06)
+
+Configurez le gestionnaire de paquet Debian le plus proche de chez vous (belgique).
+
+![image](https://github.com/user-attachments/assets/00ea66c9-ca0a-4d04-8ba3-c6e2e4129f42)
+![image](https://github.com/user-attachments/assets/753e0a6c-ee45-40e6-96ba-5d9921d8bdc6)
+
+Nous n'avons pas de proxy donc laisser le champ vide
+
+![image](https://github.com/user-attachments/assets/0e53f13d-72d0-43d0-ab8f-ba8cd2233caf)
+
+7. **Popularity-contest :**
+étape inutile (collecte de données) donc on dit non
+
+![image](https://github.com/user-attachments/assets/49b07475-c8f3-436c-92e1-243c0f8c0194)
+
+8. **Sélection des logiciels :**
+Grace à notre connexion internet sur VM-3 nous pouvons ici choisir si nous voulons par défaut installer des logiciels. Nous allons ici garder le minimum (ceux par défauts) affin de ne pas encombrer le disque
+
+![image](https://github.com/user-attachments/assets/5bda76be-cf19-4a19-8906-4c76004372c8)
+
+9. **GRUB :**
+Voila la définition de GRUB affin de comprendre son utilité : "GRUB (également connu sous le nom de GNU GRUB ou GNU Grand Unified Bootloader) est un chargeur de démarrage et un gestionnaire de démarrage pour Linux et d'autres systèmes d'exploitation basés sur Unix" ([phoenixnap](https://phoenixnap.com/kb/what-is-grub))
+
+Il est donc essentiel à notre VM il faut donc indiquer que oui, nous le voulons
+![image](https://github.com/user-attachments/assets/4b16da93-5d72-4c12-94e4-58d8090ae5ee)
+
+Pour finir nous installons le programme sur _/dev/sda_
+![image](https://github.com/user-attachments/assets/8c181990-47d1-44ec-b1e0-be9e323e5eb3)
+
+10. **Fini :**
+Vous voila normalement maintenant avec une nouvelle VM Debian 12 paramétrer à se connecter au réseau internet.
+
+![image](https://github.com/user-attachments/assets/287da551-2284-405c-a1ec-e68855c269c5)
 
 
+## Activation du routage
 
