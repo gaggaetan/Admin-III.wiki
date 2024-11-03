@@ -222,3 +222,47 @@ Vous voilà maintenant avec une nouvelle VM Debian 12 configurée pour se connec
 
 ## Activation du routage
 
+On à acces au réseau : 
+![image](https://github.com/user-attachments/assets/367a1b3b-a8fa-4c66-842c-fc0c0afef80d)
+
+Pour savoir quel sortie est avec quel VM (voir chema réseau) :
+ 
+![image](https://github.com/user-attachments/assets/ec97ddad-749b-4c14-b018-52ae201d57eb)
+
+
+Modifier le fichier configuration :
+ 
+![image](https://github.com/user-attachments/assets/13bc10c2-56bf-48c4-97b3-236f2d053d0c)
+
+
+Up les sortie ens19 et ens20 :
+ip link set ens19 up
+ip link set ens20 up
+
+Après on ping pour test :
+ 
+![image](https://github.com/user-attachments/assets/5e71e38b-080e-48de-80fa-c2d787e5ebc5)
+ 
+
+Puis on active le forwarding (dans ce fichier ‘nano /etc/sysctl.conf’):
+net.ipv4.ip_forward = 1
+
+on aplique les changement 
+‘sysctl -p’
+
+apt install iptables-persistent
+
+
+iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE
+iptables-save > /etc/iptables/rules.v4
+
+
+on peut donc maintenant paramétrer les deux autres machines et test le ping : 
+VM-1 :
+ 
+![image](https://github.com/user-attachments/assets/1da389c6-96db-4b46-8dbf-fb158cd87353)
+
+VM-2 :
+ 
+
+
