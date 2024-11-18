@@ -1,3 +1,5 @@
+Le TP à été fait ensemble par Aloïs, Pierre-louis et Gaëtan
+
 # Configuration d'un Cluster Proxmox avec SAN - Cluster 44
 
 Ce laboratoire guide la création d'un cluster Proxmox avec deux hyperviseurs, permettant la haute disponibilité, la répartition de charge, et incluant un stockage partagé via un SAN.
