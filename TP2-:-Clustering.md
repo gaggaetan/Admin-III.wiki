@@ -41,13 +41,26 @@ Ce laboratoire guide la création d'un cluster Proxmox avec deux hyperviseurs, p
   - Interface : liée à l'interface SAN
   - MTU : réglée à 9000 pour le transfert optimisé de données volumineuses
 
+![image](https://github.com/user-attachments/assets/49c96010-529e-402f-bb45-c92f41e127bf)
+![image](https://github.com/user-attachments/assets/2617e941-f8d6-4cdc-8569-e2526720941a)
+
+
 - **Bridge Migration** :  
   - IPs : `10.250.11.11` et `10.250.11.211`
   - Interface : liée à l'interface de migration
 
+![image](https://github.com/user-attachments/assets/d75724fb-3cd0-498c-b08c-2ab00bd5503c)
+
+
 - **Bridge LAN** :  
   - Pas d'IP attribuée
   - Activation des VLANs pour la communication inter-VM
+
+![image](https://github.com/user-attachments/assets/41f979a6-26f2-4217-adc2-636262041113)
+
+
+![image](https://github.com/user-attachments/assets/0ea46256-e4e6-4fdd-a6ed-6d377084883d)
+
 
 **Application des configurations** sur chaque Proxmox.
 
@@ -59,13 +72,24 @@ Ce laboratoire guide la création d'un cluster Proxmox avec deux hyperviseurs, p
    - Naviguer vers **Datacenter > Cluster > Create Cluster**.
    - Nommer le cluster : `cluster-44`.
    - Sélectionner le bridge de migration pour l’adhésion.
+![image](https://github.com/user-attachments/assets/02f5c1d4-3e9e-4836-b29d-1624e445e40b)
+
+![382616843-843837cd-91dd-4efc-84e6-c0322bd6d117](https://github.com/user-attachments/assets/b74bafea-0deb-453e-8bb2-224f0a9065fa)
+
+
 
 2. **Ajouter le deuxième hyperviseur** :
    - Sur le premier hyperviseur, aller dans **Datacenter > Cluster > Join Information** pour récupérer les informations.
+![image](https://github.com/user-attachments/assets/82402892-15fd-490b-911d-8f639c86edaa)
+
    - Sur le deuxième hyperviseur, accéder à **Datacenter > Cluster > Join Cluster** et entrer les informations pour rejoindre le cluster.
+![image](https://github.com/user-attachments/assets/badecae5-7055-45b8-ad7a-f5281ca72bf6)
+
 
 3. **Configurer le réseau de migration** :
    - Aller dans **Datacenter > Options > Migration Settings** pour spécifier le réseau de migration.
+![image](https://github.com/user-attachments/assets/52813993-5242-4fe4-abf2-46fe14c6d771)
+
 
 ---
 
