@@ -242,16 +242,19 @@ Après on ping pour test :
  
 
 Puis on active le forwarding (dans ce fichier ‘nano /etc/sysctl.conf’):
-net.ipv4.ip_forward = 1
+
+`net.ipv4.ip_forward = 1`
 
 on aplique les changement 
+
 ‘sysctl -p’
 
-apt install iptables-persistent
+`apt install iptables-persistent`
 
 
-iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE
-iptables-save > /etc/iptables/rules.v4
+`iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE`
+
+`iptables-save > /etc/iptables/rules.v4`
 
 
 on peut donc maintenant paramétrer les deux autres machines et test le ping : 
