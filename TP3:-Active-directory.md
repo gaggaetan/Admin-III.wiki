@@ -1,1 +1,147 @@
-loading...
+Le TP à été fait ensemble par Aloïs, Pierre-louis et Gaëtan
+
+# Objectif du laboratoire
+
+Dans ce laboratoire nous allons mettre en place un active directory. Velui ci est un service de gestion centralisée développé par Microsoft, utilisé pour authentifier et autoriser les utilisateurs et les ressources (ordinateurs, imprimantes,... ) dans un réseau. Il stocke des informations sur les objets du réseau et permet de gérer les accès et les permissions de manière sécurisée et organisée.
+
+Durant ce laboratoire, affin de le mettre en œuvre, nous devrons mettre en place deux Windows serveur 2022, un qui jouera le rôle de serveur et l'autre de client. Les deux seront connecter sur des à un routeur (debian linux) séparer par des Vlan.
+
+![image](https://github.com/user-attachments/assets/f7b0d85a-5830-4217-bfc9-322bbc4665cc)
+
+# Initialisation :
+
+## attribution des nouveau vlan
+
+Avant de démarrer le laboratoire il va falloir commencer par les connexion entre les différentes machine entre 2 lan qui communiquerons entre elles avec le router VM-3 (machine linux). Dans le cadre de ce labo, notre groupe à accès aux vlan 440 à 449. Pour appliquer ces changements nous devons aller sur les 3 VM et modifier leur connexion réseau passant du réseau 'lan'  au réseau 'lan' avec un vlan x.  On trouve cela dans VM > matériel > carte réseau
+
+![image](https://github.com/user-attachments/assets/e4103888-6c33-472f-a7f1-8082bead2632)
+
+Attention à bien suivre la première image du wiki pour savoir quel Vlan attribuer à quel VM
+
+Ensuite nous allons aller sur VM-3 affin de changer son fichier de configuration du réseau (/etc/network/interfaces) affin de le corriger avec les nouveaux IP.
+![image](https://github.com/user-attachments/assets/e3fadbc7-0e5a-4ea9-b407-252c6627b4eb)
+
+## liberer espace de stockage ZFS
+
+Lors du laboratoire 2, nous avons pu migrer nos machines virtuelles d'un stockage personnel (ZFS) vers un stockage partager entre les deux hyperviseurs. Nous pouvons donc maintenant supprimer le stockage ZFS (Bien vérifier que les machine virtuelle on été migrer aussi non vous devrez réinitialiser les machine à nouveau)
+
+Pour supprimer ZFS vous devez aller dans  l'interface graphique de Proxmox > hyp-stu-232 > _clique droit_ > suprimer
+
+![image](https://github.com/user-attachments/assets/5b3dba8f-ecdf-4f1c-b0b7-59583f54d1d9)
+![image](https://github.com/user-attachments/assets/bec21f87-864b-48b2-b478-3dabc793517e)
+
+## Création de l'espace de stockage "Directory"
+
+Un système de Directory est un type de stockage simple qui utilise un répertoire sur un disque pour stocker des fichiers, comme des disques virtuels, des images ISO ou des sauvegardes. Contrairement à des systèmes plus complexes comme ZFS ou LVM.
+
+Avantages :
+- Facile à configurer et à gérer.
+- Flexible : compatible avec divers types de fichiers.
+- Idéal pour des besoins variés comme le stockage d’ISOs ou de disques virtuels.
+
+Limites :
+- Performances inférieures à des systèmes comme ZFS.
+- Moins de fonctionnalités avancées (pas de snapshots natifs, compression, etc.).
+
+Dans les environnements virtualisés, il est utilisé pour fournir un espace de stockage accessible et extensible, particulièrement utile pour des systèmes exigeants comme Windows qui demande beaucoup de place (ce que nous cherchons)
+
+Pour le créer nous allons :
+![image](https://github.com/user-attachments/assets/871e079d-2b49-4186-89df-8a166560d9db)
+
+Ensuite on le nome D244 : 
+![image](https://github.com/user-attachments/assets/c235406e-7110-478e-a7da-e8144433e2ce)
+
+
+## Installation de Windows serveur 2022 sur proxmox
+
+### Installation des ISO
+
+Nous voila prêt à Installer Windows sur notre proxmox. Tout d'abord nous allons ajouter l'image de Windows serveur dans le stockage que l'on vient de créer (D244) : [lien de ISO](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US.)  si lien ne fonctionne plus, rendez-vous sur [ici](https://info.microsoft.com/ww-landing-windows-server2022.html) et complètez le formulaire
+
+Nous allons aussi initialiser ISO de Virtio sur le disque D244 : 
+[lien de ISO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
+
+" Virtio est une interface de virtualisation standard qui permet aux machines virtuelles (VMs) de communiquer efficacement avec leur environnement d’hébergement. Elle est largement utilisée dans des environnements virtualisés pour améliorer les performances des périphériques virtuels comme les disques durs, les cartes réseau, ou les adaptateurs graphiques." by chatGPT 
+(petite spécification en plus : Virtio est spécifique aux environnements de virtualisation)
+
+Pour installer ces deux image il faut se rendre dans le disque D244 > image ISO > Telecharger depuis URL
+
+![image](https://github.com/user-attachments/assets/c1aa1c20-f99d-4377-9345-cbc29abbf57d)
+
+
+Ajouter le lien de l'ISO : 
+
+![image](https://github.com/user-attachments/assets/c63b39eb-7066-4753-8ed2-a6c607c50260)
+![image](https://github.com/user-attachments/assets/140cc9f2-f8f6-49de-a7c2-94ff4dbdd953)
+
+### Création des machines virtuelles windows
+
+Ici dans notre groupe, nous avons décider de ne pas recréer de nouvelle VM mais de plutôt utiliser VM-1 et VM-2 pour créer nous deux machines Windows en utilisant leur bootloader mais en bootant le Windows avant le Debian précédemment installer.
+
+Pour cela, nous allons tout d'abord connecter un CD/DVD à ces deux machines avec les iso Windows et Virtio.
+![image](https://github.com/user-attachments/assets/c316300f-e5d9-44ee-bf61-905ad0d43649)
+
+sélection les ISOs : 
+![image](https://github.com/user-attachments/assets/7490a28c-7b89-4339-b156-2c03869976f4)
+
+vous devrez avoir ceci dans le 'matériel'
+
+![image](https://github.com/user-attachments/assets/80271b0c-a4dd-4e04-a30c-43b26330172f)
+
+Ensuite nous allons allouer plus d'espace disque à cette VM pour accueillir le Windows. Nous d'ajouter un disque de 40Go pour que le Windows ai suffisamment de place. 
+
+![image](https://github.com/user-attachments/assets/8e0ad7ce-6521-4bdf-8e52-b65fb61980d5)
+![image](https://github.com/user-attachments/assets/3e853e1f-a1d2-4171-9705-35610913b70d)
+
+Maintenant une fois cela fait, on va paramétrer l'utilisation de SPICE pour afficher nos VM plus aisément et une manipulation plus aisée de celles ci. Pour cela on reste dans l'onglet matériel et clique sur affichage affin de sélectionner spice
+
+![image](https://github.com/user-attachments/assets/893fd56d-504b-4f26-80b0-5a2f51c64cae)
+
+affin d'utiliser spice comme affichage sur une VM déja lancée, nous devons aller dans l'onglet console pour ensuite sélectioner spice 
+
+![image](https://github.com/user-attachments/assets/bc44c445-606d-4f57-a141-669129722c71)
+
+cela va ensuite downlauder un document que l'on peut ouvrir pour voir une fenaire windows avec notre VM s'afficher que l'on peut manipuler sans soucis.
+
+![image](https://github.com/user-attachments/assets/0a66d80c-eb14-453e-86f3-b0903bfb601c)
+
+Il nous reste une dernière étape avant de lancer les machine windows. Comme dit précédament nous comptons installer nos Windows par dessus nos machines linux. c'est pourquoi il nous faut prioriser le boot du pc windows à celui linux. pour cela on va dans options > ordre d'amorçage. Et nous priorisons ISO Windows et Virtio.
+
+![image](https://github.com/user-attachments/assets/edb3ad94-2c67-4a76-a3b2-be2f9b55ee47)
+
+Nous voila maintenant prêt à lancer notre Windows. Nous la lançons donc la VM-1 avec Spice.
+1. démarrer la machine Windows : choisir la langue  
+
+![image](https://github.com/user-attachments/assets/cf2593ab-863b-4e95-ae20-d12e8c1d2244)
+
+si vous avez un probleme de décalage de souris avec SPICE, voici comment régler cela grâce aux explication de Brice : [Troubleshooting SPICE](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory#affichage-spice)
+
+2. Installation Windows
+![image](https://github.com/user-attachments/assets/ede5165e-6deb-4f2a-a8a6-933e9805672d)
+![image](https://github.com/user-attachments/assets/07a81b74-50ed-49f6-8896-7115394d89dd)
+
+3. type d'instalation: custom Install
+![image](https://github.com/user-attachments/assets/03ff5411-bb0c-49e0-95c6-c7224185cbd6)
+
+4. Utiliser les drivers virtio (on utilise non reconu par windows ce que fait que nous devons install virtio. nous pouvons l'avoir en cliquant sur Load Driver (car Virtio se trouve sur un CD/DVD que nous avons connecter à la VM) et nous sélectionnons la version 2k22 des drivers Virtio.
+![image](https://github.com/user-attachments/assets/933e6b9e-11c2-4d5c-ac2d-9179ada58bb7)
+![image](https://github.com/user-attachments/assets/ffec5650-ec19-4b4b-9ef6-05b1101b291d)
+
+5. on sélection le disque de 40Go que l'on vient de créer : 
+
+![image](https://github.com/user-attachments/assets/3b0dca95-bc58-4108-bc4f-095f6ff0c987)
+
+
+6. MDP administrateur : Nous pouvons donc paramètrer le mots de passe administrateur de la machine
+![image](https://github.com/user-attachments/assets/9d006d14-2c1c-4c19-b35b-ec5b5256bca0)
+
+
+Nous voila maintenant avec une machine avec les paramètres minimum affin qu'elle vive :)
+
+connection à internet
+instalationdes viriao
+
+
+
+
+
