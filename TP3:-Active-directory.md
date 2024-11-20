@@ -136,11 +136,74 @@ si vous avez un probleme de décalage de souris avec SPICE, voici comment régle
 ![image](https://github.com/user-attachments/assets/9d006d14-2c1c-4c19-b35b-ec5b5256bca0)
 
 
-Nous voila maintenant avec une machine avec les paramètres minimum affin qu'elle vive :)
+Nous voila maintenant avec une machine avec les paramètres minimum affin qu'elle vive :) Vous pouvez donc faire la même manipulation pour la VM client de windows.
 
-connection à internet
-instalationdes viriao
 
+## Connection à internet et initialisation des driver Virtio
+
+### Instalation des drivers Virtio
+
+Affin d'installer Virtio, pour rappel, nous l'avons connecter à la VM par un CD/DVD. Cela veut nous dire que nous pouvons retrouver le diver dans un disque connecter au PC. Dans notre càs, il sera dans le disque D: de la machine. Nous allons donc pouvoir l'exécuter le programme affin de metre à jours le driver et valider les pilotes au préalable installer.
+
+![image](https://github.com/user-attachments/assets/609e4da8-9529-4749-bc37-55d6c464e69a)
+Lors de l'installation vous pouvez garder les paramètre par défaut du programme.
+
+### Connection à internet
+
+Nous allons pouvoir maintenant connecter notre machine à internet. Pour ce faire nous allons utiliser le contrôle panel > network and internet > Network and sharing Center affin de cliquer sur Ethernet pour le parametrer
+
+![image](https://github.com/user-attachments/assets/697a9bfa-d196-4880-8cdd-6d52678df302)
+
+Ici nous allons dans Properties > Internet Protocol Verson 4 (TCP/IPV4) et nous pouvons y sélectioner IP statique affin d'y encoder l'IP statique décider dans le schéma en haut du WIKI TP3 : 
+- IP : 10.44.1.10
+- Mask : 255.255.255.0
+- Default Gateway 10.44.1.1
+
+![image](https://github.com/user-attachments/assets/04a91136-b3a7-41f7-9994-e8cf93621818)
+
+# Configuration du domaine 
+
+Guide pour aider à installer/configurer le tout : [guide](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
+
+## Initialisation des Rôles
+
+Nous allons devoir créer les rôles des serveurs pour cela aller dans Serveur Manager > Dashboard > add roles and features et suivre les étapes :
+
+![image](https://github.com/user-attachments/assets/8c27e2ea-0db5-46cc-b281-942a2cbb7ee4)
+![image](https://github.com/user-attachments/assets/739b4b87-c753-47e6-853a-e10649b9d52c)
+![image](https://github.com/user-attachments/assets/f968a8c0-c3ee-4dd4-bf44-70006019762f)
+![image](https://github.com/user-attachments/assets/bde07557-b0a1-4554-98fc-237c0373c77a)
+![image](https://github.com/user-attachments/assets/c3de2a10-f620-430a-ad71-3975a2a8c3a2)
+![image](https://github.com/user-attachments/assets/efb6b906-99cc-4570-a06f-988d64be111d)
+![image](https://github.com/user-attachments/assets/5bd7f61d-e885-478b-a5e6-d4909e388e58)
+![image](https://github.com/user-attachments/assets/1241f2fa-b505-4899-80d8-4b7447f6ce9d)
+![image](https://github.com/user-attachments/assets/c3947551-54e6-4a4c-88e3-b1b861d9c37f)
+
+## Promouvoir le serveur en Contrôleur de domaine
+
+Nous allons pouvoir maintenant promouvoir le serveur en tant que Domaine contrôleur dans l'onglet Manage
+
+![image](https://github.com/user-attachments/assets/0e8f88b0-a09b-4ef9-b139-7409d4078587)
+
+## Ajouter une nouvelle forret
+
+Une nouvelle fenêtre intitulée "Active Directory Domain Services Configuration Wizard" apparaîtra. On pourra ensuite créer une nouvelle forret avec son MDP et préferéence
+
+![image](https://github.com/user-attachments/assets/30e0e272-6658-4348-b6d1-4619e24c1dc1)
+![image](https://github.com/user-attachments/assets/c0dc73e7-a5a3-4975-97a9-f8d9c5ef9cba)
+![image](https://github.com/user-attachments/assets/540c9661-5b89-46b9-8a31-e76d62308c13)
+
+## configuration du DNS
+
+
+# _**PL c'est pour toi ici**_
+
+## configuration du DHCP
+
+
+
+
+# Configuration de la machine client
 
 
 
