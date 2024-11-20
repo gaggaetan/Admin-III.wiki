@@ -200,7 +200,77 @@ Une nouvelle fenêtre intitulée "Active Directory Domain Services Configuration
 
 ## configuration du DHCP
 
+Nous allons maintenant pouvoir configurer le DHCP du la foret affin qu'il distribue les adresse IPV4 dynamiquement au clients. Pour cela on va ouvrir le DHCP manager 👍 
 
+![image](https://github.com/user-attachments/assets/2608cfb2-c4ed-4aef-97dd-99b3355f1b79)
+
+Une fois dans l'onglet DHCP manager, nous allons créer 2 scoupe, un pour chaque VLAN 441 et 442, affin de couvrir les 2 réseaux : 
+- Scope pour VLAN 441 : Plage d’adresses de 10.44.1.50 à 10.44.1.100.
+- Scope pour VLAN 442 : Plage d’adresses de 10.44.2.50 à 10.44.2.100.
+
+Pour se faire nous allons faire click droit sur IPv4 > new scope
+
+![image](https://github.com/user-attachments/assets/1659ef1d-495f-4337-9b11-5c3fdd9c5f23)
+
+Ensuite nous le nommerons, et y paramétrons nos range IP du scope.
+
+![image](https://github.com/user-attachments/assets/9f9cfb00-20a4-4689-bca7-a33ef213d9a0)
+![image](https://github.com/user-attachments/assets/297f42e7-b0eb-4572-9576-53057d0e0d68)
+
+Nous n'avons pas besoin d'exclure IP donc on passe à la suite.
+![image](https://github.com/user-attachments/assets/9559ea92-d3b6-4dcf-ac58-f0348996cfa9)
+
+Et nous pouvons y rajouter un timing max avant que le pc redemande une nouvelle adresse IP.
+![image](https://github.com/user-attachments/assets/abdfc5d0-a394-4235-a496-4187a20ab05f)
+
+Nous pouvons ensuite y configurer la passerelle par défaut : 10.44.1.1 
+ 
+![image](https://github.com/user-attachments/assets/3cfa197c-58d8-45b0-9019-9bb2db575674)
+![image](https://github.com/user-attachments/assets/613ae3c8-7193-4a4e-9823-c96a41acc25b)
+
+Ensuite le DNS (votre Domain serveur qui joue le rôle de DNS): 10.44.1.10
+
+![image](https://github.com/user-attachments/assets/e7c77e1a-f13b-45ee-ade9-96e7d97bb633)
+
+Une fois les deux scope fait, il ne reste plus qu'a les activer
+
+## Configuration des OU, GPO et des utilisateurs
+
+Affin de manager tout cela il faudra se rendre dans l'interface "Active Directory Users and computers" que l'on peut retrouver dans tools.
+
+![image](https://github.com/user-attachments/assets/ec13a46a-1302-4d4d-aff8-034106e8c331)
+
+
+### Création des OU
+
+Avant de créer nos OU, nous allons les organiser dans différents fichiers : groupes, utilisatuers et ordinateur. Pour ce faire, vous faites un clic droit sur votre domaine > New > Organizational Unit et créer les 3 groupes.
+
+![image](https://github.com/user-attachments/assets/20c401e7-6fc8-41b4-a9dd-2df9bf211dd5)
+![image](https://github.com/user-attachments/assets/afc70fc3-25c5-40e4-b58f-52b9afe851ef)
+
+
+1) **création des Groupes**
+
+Nous voila maintenant prêt à créer des groupe pour nos utilisateurs du domaine group44.lab. Pour ce faire nous allons aller dans  group44.lab > groupes > new > group
+
+![image](https://github.com/user-attachments/assets/f4d4d237-b74c-4cb8-86d7-2500f8c58b44)
+
+Nous pouvons donc créer notre groupe Students.
+
+![image](https://github.com/user-attachments/assets/3c4aa502-a5a0-4ed2-a94a-c5c55fa321f1)
+
+2) **Création des utilisateurs**
+
+Nous voila maintenant prêt à créer des utilisateurs. Pour ce faire nous allons aller dans  group44.lab > utilisatuers > new > user
+
+![image](https://github.com/user-attachments/assets/0c7aa0e4-a8d3-4143-9965-2558e3ff0671)
+
+
+
+3) **Ajout des utilisateurs dans les groupes**
+
+
+### Configuration des GPO
 
 
 # Configuration de la machine client
