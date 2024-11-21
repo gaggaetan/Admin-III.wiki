@@ -269,12 +269,63 @@ Nous voila maintenant prêt à créer des utilisateurs. Pour ce faire nous allon
 
 3) **Ajout des utilisateurs dans les groupes**
 
+Affin d'ajouter nos utilisateurs dans un groupe créer précédâment, nous devons faire un click droit sur  le groupe students > Proprieties > onglet membre > add
+
+![image](https://github.com/user-attachments/assets/10e6f933-1583-4f5d-a4a1-e137a4f59e18)
+
 
 ### Configuration des GPO
+
+Nous allons maintenant pouvoir configurer nos GPO. Def : "Un GPO (Group Policy Object) est un ensemble de règles de configuration appliquées dans un environnement Windows Active Directory pour gérer les paramètres des utilisateurs et des ordinateurs. Il permet de centraliser la gestion de la sécurité, des restrictions et des configurations au sein d’un réseau." By chatGPT
+
+Pour ce faire, nous avons décider de créer un groupe de regle GPO pour chaque regle affin d'avoir la maine mise sur ceux ci et appliquer la même regle à différents groupes avec facilité.
+
+Ici le TP nous demande de regler une regle pour le NTP (serveur de temps), un systheme de politique de gestion des mots de passe et autoriser la RDP pour les étudiants.
+
+Allors pour ce faire, nous allons créer dans un premier temps un nouveau GPO. Nous pouvons faire cela dans Group policy management > forest: group44.lab > domain > group44.lab et click droit sur groupe policy object > new
+
+![image](https://github.com/user-attachments/assets/a457d7e2-d3a4-4ea4-affc-26abe2cd98c3)
+![image](https://github.com/user-attachments/assets/fcd47a19-a355-40da-ab76-b95ef846f462)
+
+Une fois créer nous pouvons l'éditer.
+
+![image](https://github.com/user-attachments/assets/ef07e823-cea5-4823-9260-4978d52fb119)
+
+Et ajouter les règles que nous voulons 
+
+![image](https://github.com/user-attachments/assets/d4804ff1-8a8d-40b1-8a1f-874f24a25d53)
+
+EnU fois notre GPO créer et édité, nous allons l'associer à un groupe : 
+
+![image](https://github.com/user-attachments/assets/c7e0e715-3ea2-428f-977c-c31fa7805153)
+
+
+# Configurer la machine routeur linux pour laisser passer le DHCP
+
+Pour permettre au DHCP (de VM-1) de fonctionner entre les VLANs, il faut entre une petite commmande affin de les requêtes DHCP (broadcast) vers le serveur DHCP (ex. : 10.44.1.10) :
+
+`apt install isc-dhcp-relay`
 
 
 # Configuration de la machine client
 
+Une la configuration du matériel et la machine Windows initialisé, nous pouvons nous connecter à la foret créer précédemment. pour cela il faut aller changer le domaine  de la machine affin d'avoir accès aux utiliseurs créer sur ce domaine.
+
+Affin de changer le domaine il faut aller dans :  Control Panel > System and Security > System > Advanced System Settings.
+
+![image](https://github.com/user-attachments/assets/3f77cf5f-5aa7-476f-a811-a63e7f938afe)
+
+Une fois cela fait on peut enfin se connecter avec les users créer dans le domaine 
+
+nous pouvons vérifier la connectivité avec `ipconfig` : 
+
+![image](https://github.com/user-attachments/assets/912fb3f1-6c34-4435-b098-4afc4af9ca71)
+
+Et en effet nous somme bel et bien sur l'utilisateur ga.carbonnelle créer du domaine grouop44.lab avec une bonne IP distribuer par le DHCP
+
+Nous pouvons aussi voir le le pc est connecter à internet sans erreurs :
+![image](https://github.com/user-attachments/assets/84e1a93b-e0fb-4783-b699-4d5ba5fa0640)
 
 
 
+# Questions théorique
