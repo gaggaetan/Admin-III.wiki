@@ -200,13 +200,9 @@ Une fenêtre intitulée **Active Directory Domain Services Configuration Wizard*
 ![image](https://github.com/user-attachments/assets/c0dc73e7-a5a3-4975-97a9-f8d9c5ef9cba)
 ![image](https://github.com/user-attachments/assets/540c9661-5b89-46b9-8a31-e76d62308c13)
 
-### Configuration du DNS
+## Configuration du DNS
 
----
-
-### **PL c'est pour toi ici**
-
----
+TODO
 
 ## Configuration du DHCP
 
