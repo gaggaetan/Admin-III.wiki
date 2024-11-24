@@ -340,8 +340,9 @@ Nous pouvons aussi voir que le PC est connecté à Internet sans erreurs :
 
 
 
-# Questions théorique
-### 1. À quoi correspond l’acronyme "FSMO"? Expliquez brièvement le concept associé.
+# Questions théoriques
+
+## 1. À quoi correspond l’acronyme "FSMO"? Expliquez brièvement le concept associé.
 
 L'acronyme **FSMO** signifie **Flexible Single Master Operations**.  
 C'est un concept lié à Active Directory (AD) dans les environnements Windows Server. AD utilise un modèle multi-maître, ce qui signifie que plusieurs contrôleurs de domaine peuvent effectuer des mises à jour. Cependant, pour certaines tâches critiques nécessitant une synchronisation unique (comme la gestion des schémas ou des identifiants), AD désigne un seul contrôleur de domaine comme responsable. Ces rôles FSMO sont répartis en cinq catégories :
@@ -353,7 +354,7 @@ C'est un concept lié à Active Directory (AD) dans les environnements Windows S
 
 ---
 
-### 2. Qu’est-ce qu’une GPO? À quoi ça sert?
+## 2. Qu’est-ce qu’une GPO? À quoi ça sert?
 
 Une **GPO** (Group Policy Object) est un objet de stratégie de groupe dans un environnement Active Directory. C'est un ensemble de règles configurées par un administrateur pour gérer les paramètres des utilisateurs et des ordinateurs dans un domaine.  
 
@@ -366,13 +367,13 @@ Les GPO peuvent être appliquées à des sites, des domaines ou des unités orga
 
 ---
 
-### 3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possibles d’un Security Group et à quoi correspond chaque scope?
+## 3. Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possibles d’un Security Group et à quoi correspond chaque scope?
 
-#### Différence entre **Security Group** et **Distribution Group** :
+### Différence entre **Security Group** et **Distribution Group** :
 - **Security Group** : Utilisé pour attribuer des permissions d'accès à des ressources (fichiers, dossiers, imprimantes, etc.) ou pour appliquer des stratégies de groupe (GPO).  
 - **Distribution Group** : Conçu pour gérer les listes de distribution d’e-mails. Ces groupes ne peuvent pas être utilisés pour gérer des autorisations.
 
-#### Scopes possibles pour un **Security Group** :
+### Scopes possibles pour un **Security Group** :
 1. **Domain Local** :
    - Utilisé pour attribuer des permissions sur des ressources au sein d’un même domaine.
    - Contient des utilisateurs/groupes d'autres domaines si nécessaire.
@@ -388,4 +389,4 @@ Chaque scope est choisi en fonction du niveau d'accès requis et de l’étendue
 
 # Correction du texte : 
 
-Affin d'améliorer la lisibilité du texte et éliminer les fautes gramaticalle, ce TP à été corriger par ChatGPT voici la conversation : [ici](https://chatgpt.com/share/673e8dfe-dc90-8008-81a1-6ed822e5dfcc) 
+Affin d'améliorer la lisibilité du texte et éliminer les fautes grammaticales, ce TP à été corriger par ChatGPT voici la conversation : [ici](https://chatgpt.com/share/673e8dfe-dc90-8008-81a1-6ed822e5dfcc) 
