@@ -202,7 +202,7 @@ Une fenêtre intitulée **Active Directory Domain Services Configuration Wizard*
 
 ## Configuration du DNS
 
-TODO
+Il est possible d'ajouter une nouvelle zone (Forward ou Reverse) ainsi que créer des enregistrements PTR depuis l'interface graphique de l'AD ou bien à l'aide de lignes de commandes. À cette étape-ci nous n'en avons pas encore eu l’utilité.
 
 ## Configuration du DHCP
 
