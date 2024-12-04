@@ -325,6 +325,7 @@ On peut voir dans l'image qu'ici  SNMPv3 demande l'utilisateur et mdp pour se co
 
 Les SNMP Trap sont des notifications automatiques envoyées par les équipements monitorer vers un serveur SNMP Sans le besoin d'une requête au préalable. cela permet de signaler des événements critiques (exemple : panne d’une interface, seuil critique dépassé,...). Cela va permettre une détection rapide du problème.
 
+# Correction du texte
 
-
+Affin d'améliorer la lisibilité du texte et éliminer les fautes grammaticales, ce TP à été corriger par ChatGPT voici la conversation : [ici](https://chatgpt.com/share/67506f09-93f4-8008-a297-9aed5ea13220)
 
