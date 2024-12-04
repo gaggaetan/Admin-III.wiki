@@ -184,5 +184,7 @@ explication du poller et le discovery :
 - Discovery : détecte de nouveaux équipements ou mises à jour (nouvelles interfaces, services, etc.) sur le réseau. Il peut scanner des plages IP ou utiliser des protocoles comme ARP ou LLDP. Il s’exécute manuellement ou périodiquement selon les besoins.
 
 Vous voila donc avec du monitoring de la VM-1
+![image](https://github.com/user-attachments/assets/8a27e289-2a22-4aa8-a3e2-1616ca0f318e)
+
 
 PS: si vous voulez rajouter de nombreuses machine dans une range IP, vous pouvez suivre ce tuto : [LibreNMS Auto Discovery](https://youtu.be/FCBCjiH5KOE)
