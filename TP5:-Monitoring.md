@@ -207,7 +207,7 @@ on ajoute le dépos ' Debian Multimedia' avec `deb http://deb.debian.org/debian 
 - installer SNMP
 ```
 apt update
-apt install snmp snmp-mibs-downloader -y
+apt install snmp snmpd snmp-mibs-downloader -y
 ```
 
 2. Configurer SNMP sur Proxmox : 
@@ -241,9 +241,9 @@ snmpwalk -v2c -c public 172.16.0.44
 
 ![image](https://github.com/user-attachments/assets/519e5ec8-c3f1-475a-8844-dc7a1b8fa413)
 
-Vous voila avec le proxmos à monitorer
+Vous voila avec les proxmos à monitorer
 
-![image](https://github.com/user-attachments/assets/31aa7d84-129e-4779-9f74-0e516bfc632e)
+![image](https://github.com/user-attachments/assets/08961d37-142b-4844-9581-4a7d6c6c10ed)
 
 
 # question théorique
