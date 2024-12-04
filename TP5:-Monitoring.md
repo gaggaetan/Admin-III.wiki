@@ -155,19 +155,19 @@ Une fois rajouter il faut maintenant l'activer.
 > - Dans `security` on ajoute le comunity name 'public' (celui utiliser par défaut habituellement) & nous choisissons 'accept SNMP packets from any host' si l'on ne connais pas IP du serveur SNMP, aussinon on ajouter IP du serveur SNMP qui dans nottre cas est 10.44.1.11
 ![image](https://github.com/user-attachments/assets/6a6047b7-2dbd-40df-a65d-48a86a3df750)
 > - On peut ensuite 'apply' le tout
-> - Et dernierement nous redémarrons le service avec click droit > restart sur 'SNMP Service'
+> - Et dernièrement nous redémarrons le service avec clique droit > restart sur 'SNMP Service'
 
-4. Ajout d'un divice dans libreNMS
+4. Ajout d'un device dans libreNMS
 
-Pour ce faire nous allons nous reconecter avec nottre navigateur sur VM-1 au serveur libreNMS sur IP 10.44.1.11:8000. 
+Pour ce faire nous allons nous reconnecter avec notre navigateur sur VM-1 au serveur libreNMS sur IP 10.44.1.11:8000. 
 
-Puis nous irrons dans divices > add divices
+Puis nous irons dans devices > add devices
 ![image](https://github.com/user-attachments/assets/78d01605-b1ee-4c43-bd53-05c44fd3d910)
 
 Nous pouvons ensuite mettre les donner de notre VM-1 (IP:10.44.1.10), on va utiliser V2c avec le port 161 et le Community 'public'
 ![image](https://github.com/user-attachments/assets/7207a7dc-4888-401a-b223-7cf49f80056d)
 
-Nous pouvons ensuite cliquer sur 'ADD Divice' ce qui devrait marcher sans soucis. Pour changer le nom de la machine ajouté en 'VM-1', nous devons aller dans divices > All divices. Sur la machine ajouté actuellement noté 10.44.1.10 vous allez dans ses parametre changer le hosname et son ovewrite IP : 
+Nous pouvons ensuite cliquer sur 'ADD Device' ce qui devrait marcher sans soucis. Pour changer le nom de la machine ajouté en 'VM-1', nous devons aller dans devices > All devices. Sur la machine ajouté actuellement noté 10.44.1.10 vous allez dans ses paramètres changer le hostname et son overwrite IP : 
 ![image](https://github.com/user-attachments/assets/be46cce6-41ae-4363-bb5e-9bd408540126)
 
 5. Commencer le monitoring
