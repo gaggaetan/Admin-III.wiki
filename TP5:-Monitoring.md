@@ -196,8 +196,14 @@ Affin d'ajouter nos deux Proxmos, nous allons devoir leur Installation et activa
 1. installer SNMP sur proxmox
 - Vérifier la disponibilité des dépôts : modifier le fichier `/etc/apt/sources.list` pour correspondre à :
 ```
-deb http://deb.debian.org/debian bullseye main contrib non-free
+deb http://ftp.debian.org/debian bookworm main contrib
+deb http://ftp.debian.org/debian bookworm-updates main contrib
+deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
+deb http://security.debian.org/debian-security bookworm-security main contrib
+deb http://deb.debian.org/debian buster main contrib non-free
 ```
+on ajoute le dépos ' Debian Multimedia' avec `deb http://deb.debian.org/debian buster main contrib non-free` affn de pouvoir installer nmp-mibs-downloader
+
 - installer SNMP
 ```
 apt update
