@@ -1,70 +1,71 @@
-Le TP a été réalisé ensemble par Aloïs, Pierre-Louis et Gaëtan.
+Le TP a été réalisé ensemble par **Aloïs**, **Pierre-Louis** et **Gaëtan**.
 
 # Objectif du laboratoire
-Dans ce cinquième laboratoire, nous allons mettre en pratique du monitoring d’infrastructure. Pour se faire nous utiliserons LibreNMS sur une machine debian (avec docker) et y ajouter des hôtes à surveiller. l'objectif de celui ci est de pouvoir monitorer les 2 serveurs prombox voir plus.
+Dans ce cinquième laboratoire, nous allons mettre en pratique du **monitoring **d’infrastructure. Pour ce faire, nous utiliserons **LibreNMS** sur une machine Debian (avec Docker) et y ajouterons des hôtes à surveiller. L'objectif de celui-ci est de pouvoir monitorer les deux serveurs **Prombox** et potentiellement plus.
 
 # Prérequis
 
-Avant de débuter ce laboratoire, vous devez avoir vos serveur prombox fonctionnel sur les quels on peut rajouter une VM Debian connecter à l'infrastructure réseau qui fonctionne. Vous allez
+Avant de débuter ce laboratoire, vous devez avoir vos serveurs **Prombox **fonctionnels, sur lesquels vous pouvez ajouter une **VM Debian** connectée à l'infrastructure réseau qui fonctionne.
 
 # Laboratoire
 
 ## Installation D'une VM Debian
 
-Comme énoncer dans les prérequis, une VM debian est nessesaire pour lancer nottre LibreNMS. Pour se faire nous fesons cleick droit sur 'hyp-sty-441' > créer une VM. Nous nomerons la VM : 'VM-MONITORING'
+Comme mentionné dans les prérequis, une VM Debian est nécessaire pour lancer notre LibreNMS. Pour ce faire, faites un **clic droit** sur _‘hyp-sty-441’_ > **Créer une VM**. Nous nommerons la VM : **‘VM-MONITORING’**.
+
 ![image](https://github.com/user-attachments/assets/dd06f938-d120-4c1c-9d49-c49e37407d91)
 
-Nous allons ensuite pouvoir recuperer l'Image ISO debian déja sur le disque D244. Une fois la VM lancér. Vous pouvez suivre le wiki TP1 pour savoir comment initialiser la machine Debian. La seul différence est que nous allons lui attribuer IP 10.44.1.10
+ous allons ensuite pouvoir récupérer l'image ISO de Debian déjà présente sur le disque **D244**. Une fois la VM lancée, vous pouvez suivre le **wiki TP1 **pour savoir comment initialiser la machine Debian. La seule différence est que nous allons lui attribuer l'IP **10.44.1.10**.
 
 ## Installation de Docker
 
-Affin de pouvoir lancer libreNMS (docker) dans la VM-MONITORING, Nous avoir besoin d'installer DOCKER dans debian, dans cela vous pouvez suivre la documentation officielle de DOECK : [instalation Debian](https://docs.docker.com/engine/install/debian/) Vous pouvez aussi suivre ces étapes : 
-
-1. modification du fichier **/etc/apt/sources.list**
+Afin de pouvoir lancer LibreNMS (via Docker) dans la **VM-MONITORING**, nous avons besoin d'installer **Docker **sur Debian. Pour cela, vous pouvez suivre la **documentation officielle de Docker** : [instalation Debian](https://docs.docker.com/engine/install/debian/) ou suivre les étapes suivantes :
 
 
-Il faut tout d'abbord changer les dépots de debian de ce fichier '/etc/apt/sources.list' par ceux ci :
+1. Modification du fichier `/etc/apt/sources.list`
+
+
+Il faut tout d’abord changer les dépôts de Debian dans ce fichier :
 
 ``` 
 nano /etc/apt/sources.list
 ```
-
+Ajoutez-y les lignes suivantes :
 ```
 deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware
 deb http://security.debian.org/debian-security bookworm-security main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian bookworm-updates main contrib non-free non-free-firmware
 ```
 
-2. update les package du client :
+2. Mise à jour des paquets :
 
 ```
 apt update
 ```
 
-3. Installez les paquets nécessaires pour ajouter le dépôt Docker
+3. Installation des paquets nécessaires pour ajouter le dépôt Docker :
 ```
 apt install -y apt-transport-https ca-certificates curl software-properties-common
 ```
 
-4. Ajoutez la clé GPG officielle et le dépôt Docker
+4. Ajout de la clé GPG officielle et du dépôt Docker :
+
 ```
 curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian bookworm stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
-5. Installer Docker
+5. Installation de Docker :
 ```
 apt update
 apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-Vous voila maintenant avec docker sur votre machine Debian
+Vous voilà maintenant avec Docker installé sur votre machine Debian.
 
-## Initialisation docker libreNMS
+## Initialisation de Docker pour LibreNMS
 
-Pour faire cela, nous allons nous suivre la documentation officielle de libreNMS : [libreNMS](https://docs.librenms.org/Installation/Docker/)
-
-Téléchargez et décompressez les fichiers :
+Pour cela, nous allons suivre la documentation officielle de LibreNMS : [libreNMS](https://docs.librenms.org/Installation/Docker/)
 
 1. Créez un répertoire pour LibreNMS :
 
@@ -96,7 +97,7 @@ unzip master.zip
 cd docker-master/examples/compose
 ```
 
-6. Configurez les fichiers si besoin :
+6. Configurez les fichiers si nécessaire :
 
 Modifiez le fichier .env pour définir un nouveau mot de passe MySQL.
 
@@ -108,93 +109,119 @@ sudo docker compose -f compose.yml up -d
 
 ![image](https://github.com/user-attachments/assets/f4f31698-d5da-4628-802f-298577a8d4fb)
 
-Nous pouvons ensuite voir grâce à la commande `docker ps` tous les docker qui tourne sur la machine
+Nous pouvons ensuite voir, grâce à la commande `docker ps`, tous les conteneurs Docker qui tournent sur la machine.
+
 ![image](https://github.com/user-attachments/assets/552c9f6d-04d2-4b72-b482-c42fe0f3a485)
 
-## Connection à libreNMS
+## Connexion à LibreNMS
 
-Nous voila avec notre docker libreNMS lancer sur la VM-MONITORING. Dans le docker de libreNMS nous pouvons voir que le port 8000 du docker libreNMS est connecter au port 8000 de la VM (8000:8000) qui nottre porte d'ouverture au ligicier libreNMS depuis un navigateur.
+LibreNMS est maintenant lancé sur le conteneur Docker. Vous pouvez accéder à LibreNMS via l'IP de la VM (**10.44.1.11:8000**), car le port **8000** du Docker LibreNMS est mappé sur le port **8000 **de la VM.
 
-Pour se faire, on va se connecter à la VM-1 pour aller visiter le ce site se situant en 10.44.1.11:8000 affin de retrouver le ligiciel. Tout d'abbord celui ci vous demande de créer un utilisateurs. (qui pour nous sera 'root'). Pour ensuite se connecter
+1. Ouvrez votre navigateur et allez à l’adresse **10.44.1.11:8000**.
+2. Créez un utilisateur (nous utiliserons ‘**root**’ pour nous connecter).
 ![image](https://github.com/user-attachments/assets/ce900d35-d94b-44d0-bfa2-b61f7acbf045)
 
-Vous voila maintenant dans libreNMS pret à montiroer vos machines.
+Vous voilà maintenant dans LibreNMS, prêt à monitorer vos machines.
 
 ## Ajout d'une machine Windows
 
-Pour rajouter une machine windows Nous allons devoir accepter les requête SNMP (Simple Network Management Protocol) sur le port 161 et 162 de l'ordinateur. Nous allons donc changer ce paramètre à toute notre foret.
+Pour ajouter une machine Windows, nous devons accepter les requêtes **SNMP** (Simple Network Management Protocol) sur le port **161** et **162 **de l'ordinateur. Nous allons donc modifier ce paramètre à travers notre forêt.
 
-Pour se faire nous suiverons ce tuto : [Enable the Windows SNMP Service](https://documentation.n-able.com/remote-management/userguide/Content/enablethesnmpservice.htm)
+Pour cela, suivez ce tutoriel : [Enable the Windows SNMP Service](https://documentation.n-able.com/remote-management/userguide/Content/enablethesnmpservice.htm)
 
 
-1. Ouvrir le Gestionnaire de serveur :
-Sur votre serveur Windows 2022, ouvrez le Gestionnaire de serveur (Server Manager).
+1. **Ouvrir le Gestionnaire de serveur : ** Sur votre serveur Windows 2022, **ouvrez le Gestionnaire de serveur**.
 
-2.  installer le SNMP Service :
 
-> - Add roles and features > Features.
+2.  **Installer le service SNMP :**
+
+- Allez dans : **Add roles and features** > **Features**.
+
 ![image](https://github.com/user-attachments/assets/53a225c5-1600-436d-aa4f-ab9f02241df5)
 ![image](https://github.com/user-attachments/assets/0dd62537-2257-44bb-9884-66c95f1521ed)
-> -  Recherchez "Service SNMP", puis cocher la case.(check the box)
+
+- Cochez la case **"Service SNMP"**.
+
 ![image](https://github.com/user-attachments/assets/b0ac6cde-bcaa-4b1e-b24b-d06a3b8eb683)
-> - Faite Next > install
+
+
+- Cliquez sur **Next **> **Install**.
+
 ![image](https://github.com/user-attachments/assets/9dc81a25-594d-462f-bce5-75a5f21f32ae)
 
-3. Activer le service SNMP
+3. Activer le service SNMP :
 
-Une fois rajouter il faut maintenant l'activer.
-> - Aller dans Tools > services
+Une fois installé, il faut maintenant l’activer.
+- Allez dans **Tools **> **Services**.
+
 ![image](https://github.com/user-attachments/assets/bc0a62b9-2361-4458-8f0e-c971c9964cae)
-> - Retrouver `SNMP Service`
+
+- Trouvez **‘SNMP Service’**.
+
 ![image](https://github.com/user-attachments/assets/de29735a-3412-4276-841d-defa43804e21)
-> - Cliquez avec le click droit sur le service SNMP et choisissez Propriétés dans le menu
+
+- Faites un clic droit sur **SNMP Service** et choisissez **Propriétés**.
+
 ![image](https://github.com/user-attachments/assets/40a8580e-7a14-4f38-b8fa-b5673a2d1fb5)
-> - Le  `startup type` doit être en automatique
-> - Dans `Log On` on laisse : Local System account. Affin d'autoriser la connecter SNMP avec le urser/mdp d'un acompte local au pc (ex: user:Administrator et mdp:... )
+
+- Le **‘Startup type’** en **Automatique**.
+
+- Dans **‘Log On’**, laissez le paramètre **Local System account** pour autoriser la connexion SNMP avec un compte local (ex : **user: Administrator**).
+
 ![image](https://github.com/user-attachments/assets/0b6c4e51-4a3b-4b72-9d9c-e06788a03d9c)
-> - Dans `security` on ajoute le comunity name 'public' (celui utiliser par défaut habituellement) & nous choisissons 'accept SNMP packets from any host' si l'on ne connais pas IP du serveur SNMP, aussinon on ajouter IP du serveur SNMP qui dans nottre cas est 10.44.1.11
+
+- Dans l’onglet **‘Security’**, ajoutez le **Community name ‘public’** (utilisé par défaut) et choisissez ‘Accept SNMP packets from any host’ si vous ne connaissez pas l’IP du serveur SNMP, ou ajoutez l'IP du serveur SNMP (ici **10.44.1.11**).
+
 ![image](https://github.com/user-attachments/assets/6a6047b7-2dbd-40df-a65d-48a86a3df750)
-> - On peut ensuite 'apply' le tout
-> - Et dernièrement nous redémarrons le service avec clique droit > restart sur 'SNMP Service'
 
-4. Ajout d'un device dans libreNMS
+- Cliquez ensuite sur **Apply**
+- Puis redémarrez le service avec un **clic droit** > **Restart sur SNMP Service**.
 
-Pour ce faire nous allons nous reconnecter avec notre navigateur sur VM-1 au serveur libreNMS sur IP 10.44.1.11:8000. 
+4. Ajout d'un device dans LibreNMS
 
-Puis nous irons dans devices > add devices
+Pour ce faire, nous allons nous reconnecter avec notre navigateur sur la **VM-1** et accéder au serveur **LibreNMS **via l'IP **10.44.1.11:8000**.
+
+Allez dans **Devices** > **Add Device**.
+
 ![image](https://github.com/user-attachments/assets/78d01605-b1ee-4c43-bd53-05c44fd3d910)
 
-Nous pouvons ensuite mettre les donner de notre VM-1 (IP:10.44.1.10), on va utiliser V2c avec le port 161 et le Community 'public'
+Nous pouvons ensuite renseigner les informations de notre **VM-1** (IP : **10.44.1.10**). Nous allons utiliser V2c avec le **port 161** et le **Community 'public'**.
+
 ![image](https://github.com/user-attachments/assets/7207a7dc-4888-401a-b223-7cf49f80056d)
 
-Nous pouvons ensuite cliquer sur 'ADD Device' ce qui devrait marcher sans soucis. Pour changer le nom de la machine ajouté en 'VM-1', nous devons aller dans devices > All devices. Sur la machine ajouté actuellement noté 10.44.1.10 vous allez dans ses paramètres changer le hostname et son overwrite IP : 
+Cliquez ensuite sur **'ADD Device'**, ce qui devrait fonctionner sans problème. Pour changer le nom de la machine ajoutée en 'VM-1', allez dans **Devices > All Devices**. Sur la machine actuellement notée 10.44.1.10, allez dans ses paramètres, puis modifiez le **hostname** et **l'overwrite IP** :
+
 ![image](https://github.com/user-attachments/assets/be46cce6-41ae-4363-bb5e-9bd408540126)
 
 5. Commencer le monitoring
-Affin de commencer à monitorer une machine il faut que le discovery de la machine se fasse. Par défaut elle se fait toute les 6h, donc pour avancer cela on peut aller dans VM-1 > ... (vertical) > capture > run
+Afin de commencer à monitorer une machine, il faut que le **discovery **de la machine soit effectué. Par défaut, celui-ci se fait toutes les** 6 heures**. Pour accélérer cela, vous pouvez aller dans** VM-1 >** **... (vertical)** > **Capture **> **Run**.
+
 ![image](https://github.com/user-attachments/assets/656cf77d-e150-421f-8c8d-f5044393758e)
 ![image](https://github.com/user-attachments/assets/0920dbd6-4490-4c87-928e-b3c993d553a7)
 
-Ensuite libreNMS va découvrir la machine VM-1 affin de le monitorer avec le poller qui s'active et va nous renvoyer les donnes de VM-1 en temps réel
+LibreNMS va ensuite découvrir la machine **VM-1 **afin de la monitorer avec le **poller **qui s'active et nous renverra les données de **VM-1** en temps réel.
 
-explication du poller et le discovery :
+**Explication du poller et du discovery :**
 
-- Poller : collecte régulièrement les données (comme l’utilisation CPU, mémoire, réseau, uptime) des équipements déjà configurés, via des protocoles comme SNMP. Il est exécuté à intervalle régulier (par défaut toutes les 5 minutes).
+- **Poller :** collecte régulièrement les données (comme l’utilisation CPU, mémoire, réseau, uptime) des équipements déjà configurés, via des protocoles comme **SNMP**. Il est exécuté à intervalle régulier (par défaut toutes les 5 minutes).
 
-- Discovery : détecte de nouveaux équipements ou mises à jour (nouvelles interfaces, services, etc.) sur le réseau. Il peut scanner des plages IP ou utiliser des protocoles comme ARP ou LLDP. Il s’exécute manuellement ou périodiquement selon les besoins.
+- **Discovery :** détecte de nouveaux équipements ou mises à jour (nouvelles interfaces, services, etc.) sur le réseau. Il peut scanner des plages IP ou utiliser des protocoles comme **ARP** ou **LLDP** . Il s’exécute manuellement ou périodiquement selon les besoins.
 
-Vous voila donc avec du monitoring de la VM-1
+Vous voilà donc avec du **monitoring **de la **VM-1** !
+
 ![image](https://github.com/user-attachments/assets/8a27e289-2a22-4aa8-a3e2-1616ca0f318e)
 
 
-PS: si vous voulez rajouter de nombreuses machine dans une range IP, vous pouvez suivre ce tuto : [LibreNMS Auto Discovery](https://youtu.be/FCBCjiH5KOE)
+PS : Si vous souhaitez ajouter de nombreuses machines dans une plage IP, vous pouvez suivre ce tutoriel  [LibreNMS Auto Discovery](https://youtu.be/FCBCjiH5KOE)
 
-## Ajout des proxmox
+## Ajout des Proxmox
 
-Affin d'ajouter nos deux Proxmos, nous allons devoir leur Installation et activation de SNMP sur Proxmox
+Afin d'ajouter nos deux **Proxmox**, nous devons d'abord installer et activer **SNMP **sur **Proxmox**.
 
-1. installer SNMP sur proxmox
-- Vérifier la disponibilité des dépôts : modifier le fichier `/etc/apt/sources.list` pour correspondre à :
+1. Installer SNMP sur Proxmox
+
+- **Vérifier la disponibilité des dépôts :** modifiez le fichier `/etc/apt/sources.list` pour correspondre à :
+
 ```
 deb http://ftp.debian.org/debian bookworm main contrib
 deb http://ftp.debian.org/debian bookworm-updates main contrib
@@ -202,16 +229,19 @@ deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 deb http://security.debian.org/debian-security bookworm-security main contrib
 deb http://deb.debian.org/debian buster main contrib non-free
 ```
-on ajoute le dépos ' Debian Multimedia' avec `deb http://deb.debian.org/debian buster main contrib non-free` affn de pouvoir installer nmp-mibs-downloader
+on ajoute le dépos **'Debian Multimedia'** avec `deb http://deb.debian.org/debian buster main contrib non-free` en plus de ceux de base affin de pouvoir installer **nmp-mibs-downloader**
 
-- installer SNMP
+- Installer SNMP :
+
 ```
 apt update
 apt install snmp snmpd snmp-mibs-downloader -y
 ```
 
-2. Configurer SNMP sur Proxmox : 
-Aller dans le fichier `/etc/snmp/snmpd.conf` et modifier le fichier avec : 
+2. Configurer SNMP sur Proxmox
+
+Modifiez le fichier /etc/snmp/snmpd.conf avec le contenu suivant :
+
 ```
 agentAddress udp:161 # va accepter les agent qui vienne en udp avec le port 161, on peut rajouter ip du serveur VM-monitoring pour plus de sécurité (udp:10.44.1.11:161)
 
@@ -222,31 +252,34 @@ rocommunity public default
 rocommunity6 public default
 ```
 
-3. redémarrer le service SNMP : 
+3. Redémarrer le service SNMP
+
 ```
 systemctl restart snmpd
 ```
 
-4. modifier le firewall pour accepter le protocole SNMP (port 161) avec iptable
+4. Modifier le firewall pour accepter le protocole SNMP (port 161) avec iptables :
+
 ```
 iptables -A INPUT -p udp --dport 161 -j ACCEPT
 ```
 
-4. tester la conetivité SNMP : 
+5. Tester la connectivité SNMP
+
 ```
 snmpwalk -v2c -c public 172.16.0.44
 ```
 
-5. Ajouter la machine proxmos au service libreNMS
+6. Ajouter la machine Proxmox au service LibreNMS
 
 ![image](https://github.com/user-attachments/assets/519e5ec8-c3f1-475a-8844-dc7a1b8fa413)
 
-Vous voila avec les proxmos à monitorer
+Vous voilà avec les **Proxmox **à monitorer.
 
 ![image](https://github.com/user-attachments/assets/08961d37-142b-4844-9581-4a7d6c6c10ed)
 
 
-# question théorique
+# Questions théoriques
 
 ## OID et MIB
 
