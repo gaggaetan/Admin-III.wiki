@@ -108,5 +108,5 @@ sudo docker compose -f compose.yml up -d
 
 ![image](https://github.com/user-attachments/assets/f4f31698-d5da-4628-802f-298577a8d4fb)
 
-Nous pouvons ensuite voir grâce à la commande 'docker ps' tous les docker qui tourne sur la machine
+Nous pouvons ensuite voir grâce à la commande ´docker ps´ tous les docker qui tourne sur la machine
 ![image](https://github.com/user-attachments/assets/552c9f6d-04d2-4b72-b482-c42fe0f3a485)
