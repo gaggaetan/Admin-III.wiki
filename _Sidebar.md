@@ -2,4 +2,4 @@
 - [TP2 : Clustering](https://github.com/gaggaetan/Admin-III/wiki/TP2-:-Clustering)
 - [TP3 : Active directory](https://github.com/gaggaetan/Admin-III/wiki/TP3:-Active-directory)
 - [TP4 : FSMO](https://kirato.dev/)
-- [TP5 : Moniroring](https://github.com/gaggaetan/Admin-III/wiki/TP5:-Moniroring)
+- [TP5 : Monitoring](https://github.com/gaggaetan/Admin-III/wiki/TP5:-Monitoring)
