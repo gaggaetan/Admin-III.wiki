@@ -188,3 +188,104 @@ Vous voila donc avec du monitoring de la VM-1
 
 
 PS: si vous voulez rajouter de nombreuses machine dans une range IP, vous pouvez suivre ce tuto : [LibreNMS Auto Discovery](https://youtu.be/FCBCjiH5KOE)
+
+## Ajout des proxmox
+
+Affin d'ajouter nos deux Proxmos, nous allons devoir leur Installation et activation de SNMP sur Proxmox
+
+1. installer SNMP sur proxmox
+- Vérifier la disponibilité des dépôts : modifier le fichier `/etc/apt/sources.list` pour correspondre à :
+```
+deb http://deb.debian.org/debian bullseye main contrib non-free
+```
+- installer SNMP
+```
+apt update
+apt install snmp snmp-mibs-downloader -y
+```
+
+2. Configurer SNMP sur Proxmox : 
+Aller dans le fichier `/etc/snmp/snmpd.conf` et modifier le fichier avec : 
+```
+agentAddress udp:161 # va accepter les agent qui vienne en udp avec le port 161, on peut rajouter ip du serveur VM-monitoring pour plus de sécurité (udp:10.44.1.11:161)
+
+# Read-only access for SNMP (IPv4)
+rocommunity public default
+
+# Read-only access for SNMP (IPv6)
+rocommunity6 public default
+```
+
+3. redémarrer le service SNMP : 
+```
+systemctl restart snmpd
+```
+
+4. modifier le firewall pour accepter le protocole SNMP (port 161) avec iptable
+```
+iptables -A INPUT -p udp --dport 161 -j ACCEPT
+```
+
+4. tester la conetivité SNMP : 
+```
+snmpwalk -v2c -c public 172.16.0.44
+```
+
+5. Ajouter la machine proxmos au service libreNMS
+
+![image](https://github.com/user-attachments/assets/519e5ec8-c3f1-475a-8844-dc7a1b8fa413)
+
+Vous voila avec le proxmos à monitorer
+
+![image](https://github.com/user-attachments/assets/31aa7d84-129e-4779-9f74-0e516bfc632e)
+
+
+# question théorique
+
+## OID et MIB
+
+En résumé :
+MIB : C’est la liste de tout ce qu’on peut surveiller sur un appareil.
+OID : C’est l’adresse précise d’un élément dans cette liste.
+
+### C’est quoi une MIB ?
+MIB veut dire Management Information Base. C’est comme une liste organisée qui décrit toutes les choses qu’on peut surveiller sur un appareil 
+
+Deux types d’objets dans une MIB : 
+Objets scalaires : Ils surveillent une seule information, comme la température d’un appareil.
+Objets tabulaires : Ils surveillent des informations organisées en tableau, comme toutes les interfaces réseau d’un switch.
+
+Exemple MID:
+- sur une Imprimante : l’état de la cartouche d’encre.
+- sur un switch : trafic sur une interface réseau.
+
+### Et les OID alors ?
+
+OID veut dire Object Identifier. C’est un identifiant unique (comme une adresse) qui indique précisément où se trouve l’information qu’on cherche dans la MIB.
+
+exemple : Un OID est une suite de chiffres séparés par des points :
+1.3.6.1.2.1.1.1
+Chaque niveau dans les chiffres correspond à une "branche" dans une sorte d’arbre hiérarchique.
+![image](https://github.com/user-attachments/assets/6c917e0d-bff3-4bc4-abe2-02fc661066cb)
+On peut donc grâce à cela savoir des information sur l'appareil
+
+
+## Authentification et Community
+
+L’accès des machines avec SNMP est contrôlé par des "communities" (Dans les versions SNMPv1/v2c). ceux ci sont des mots de passe simples, comme public. Les communications ne sont pas chiffrées. 
+
+## Les apports de SNMPv3
+
+SNMPv3 va apporter une amélioration au niveau de la sécurité, car au lieu de se connecter avec le Community (sorte de mots de passe/clef généralise donc peu sécure), on va utiliser un nom d'utilisateur et MDP de la machine concerné. Les communications seront chiffrées
+
+On peut voir dans l'image qu'ici  SNMPv3 demande l'utilisateur et mdp pour se connecter
+
+![image](https://github.com/user-attachments/assets/fef9e74b-303a-4c61-b70f-20543be35e44)
+
+## SNMP Traps
+
+Les SNMP Trap sont des notifications automatiques envoyées par les équipements monitorer vers un serveur SNMP Sans le besoin d'une requête au préalable. cela permet de signaler des événements critiques (exemple : panne d’une interface, seuil critique dépassé,...). Cela va permettre une détection rapide du problème.
+
+
+
+
