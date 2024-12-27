@@ -222,7 +222,7 @@ Vous voilà maintenant avec une nouvelle VM Debian 12 configurée pour se connec
 Nous pouvons maintenant voir que VM-3 est bien connecter à internet avec la commande `ip a`. Nous pouvons voir ici que la machine est connecter à 3 réseau ens18, ens19 et ens20. Le réseau ens18 à déja été configurer et appartient IP mis lors de l'installation de la VM :
 ![image](https://github.com/user-attachments/assets/367a1b3b-a8fa-4c66-842c-fc0c0afef80d)
 
-Grace à Prombox, nous pouvons faire le liens entre les sortie physique et (voir chema réseau) :
+Grace à Proxmox, nous pouvons faire le liens entre les sortie physique et (voir chema réseau) :
  
 ![image](https://github.com/user-attachments/assets/ec97ddad-749b-4c14-b018-52ae201d57eb)
 
