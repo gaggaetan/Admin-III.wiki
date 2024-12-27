@@ -1,7 +1,7 @@
 Le TP a été réalisé ensemble par **Aloïs**, **Pierre-Louis** et **Gaëtan**.
 
 # Objectif du laboratoire
-Dans ce cinquième laboratoire, nous allons mettre en pratique du **monitoring **d’infrastructure. Pour ce faire, nous utiliserons **LibreNMS** sur une machine Debian (avec Docker) et y ajouterons des hôtes à surveiller. L'objectif de celui-ci est de pouvoir monitorer les deux serveurs **Prombox** et potentiellement plus.
+Dans ce cinquième laboratoire, nous allons mettre en pratique du **monitoring **d’infrastructure. Pour ce faire, nous utiliserons **LibreNMS** sur une machine Debian (avec Docker) et y ajouterons des hôtes à surveiller. L'objectif de celui-ci est de pouvoir monitorer les deux serveurs **Proxmox** et potentiellement plus.
 
 # Prérequis
 
