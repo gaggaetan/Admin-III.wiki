@@ -5,7 +5,7 @@ Dans ce cinquième laboratoire, nous allons mettre en pratique du **monitoring *
 
 # Prérequis
 
-Avant de débuter ce laboratoire, vous devez avoir vos serveurs **Prombox **fonctionnels, sur lesquels vous pouvez ajouter une **VM Debian** connectée à l'infrastructure réseau qui fonctionne.
+Avant de débuter ce laboratoire, vous devez avoir vos serveurs **Proxmox** fonctionnels, sur lesquels vous pouvez ajouter une **VM Debian** connectée à l'infrastructure réseau qui fonctionne.
 
 # Laboratoire
 
