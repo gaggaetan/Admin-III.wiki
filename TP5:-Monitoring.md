@@ -278,6 +278,14 @@ Vous voilà avec les **Proxmox **à monitorer.
 
 ![image](https://github.com/user-attachments/assets/08961d37-142b-4844-9581-4a7d6c6c10ed)
 
+## Vérification et Analyse
+
+### Trace Wireshark
+
+![image](https://cdn.discordapp.com/attachments/1293577842680008726/1322228587679715390/image.png?ex=6772bfd5&is=67716e55&hm=66c5b05e354d3259442c95f27bb0afc9f8f75bf1ee0835c441093048e736bf36&)
+
+![image](https://cdn.discordapp.com/attachments/1293577842680008726/1322229369007247400/image.png?ex=6772c08f&is=67716f0f&hm=bbf2559840c4b619301379b2c61be0f1da3c808400e22a9d876a6a15bee89479&)
+
 
 # Questions théoriques
 
