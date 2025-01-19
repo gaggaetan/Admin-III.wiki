@@ -1,4 +1,4 @@
-# Source : groupe de Louis
+# Source : groupe de [Louis](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox)
 
 # Rôles FSMO
 Dans une forêt Active Directory, il existe cinq rôles FSMO (Flexible Single Master Operation) attribués à un ou plusieurs contrôleurs de domaine (Domain Controllers). Ces rôles sont essentiels pour le bon fonctionnement de l'infrastructure Active Directory.
@@ -112,7 +112,8 @@ Déployer plusieurs Domain Controllers pour assurer la continuité.
 
 ***
 
-# Source : groupe de brice
+# Source : groupe de [birce](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki)
+
 
 ## Introduction & Mise en Contexte
 
