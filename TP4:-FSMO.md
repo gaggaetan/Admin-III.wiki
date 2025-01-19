@@ -42,14 +42,17 @@ Dans une forêt Active Directory, il existe cinq rôles FSMO (Flexible Single Ma
   * Action : Éteindre le Domain Controller détenant ce rôle et essayer d’ajouter un domaine à la forêt.
   * Observation : La création d’un nouveau domaine échoue.
   * Explication : Ce rôle est responsable de l’unicité des noms de domaines. Sans lui, aucune modification structurelle de la forêt n’est possible.
+
 2.3 RID Master
   * Action : Éteindre le serveur détenant ce rôle et tenter de créer plusieurs utilisateurs.
   * Observation : La création d’utilisateurs échoue partiellement ou totalement.
   * Explication : Le maître RID fournit les identifiants nécessaires pour générer des SID uniques. Sans lui, la création d’objets est bloquée si le pool RID est épuisé.
+
 2.4 PDC Emulator
   * Action : Éteindre ce serveur et essayer de changer un mot de passe.
   * Observation : Le changement de mot de passe échoue ou met du temps à se propager.
   * Explication : Le PDC Emulator gère les changements de mots de passe et leur synchronisation avec les autres contrôleurs de domaine.
+
 2.5 Infrastructure Master
   * Action : Éteindre ce serveur et déplacer un objet entre deux domaines.
   * Observation : Les références des objets déplacés ne sont pas mises à jour.
