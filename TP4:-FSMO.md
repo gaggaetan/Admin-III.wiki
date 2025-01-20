@@ -115,7 +115,7 @@ Déployer plusieurs Domain Controllers pour assurer la continuité.
 
 ***
 
-# Source : groupe de [birce](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki)
+# Source : groupe de [Brice](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki)
 
 
 ## Introduction & Mise en Contexte
